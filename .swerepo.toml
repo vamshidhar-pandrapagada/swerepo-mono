@@ -1,0 +1,215 @@
+# Written by SWERepo (SWEREPO-SPEC §9). Commit this file. Settings may be edited; fingerprints may not.
+standard = 1
+swerepo = "0.5.0.dev0"
+components = ["docs", "agents", "ci", "security", "github", "seamspec"]
+mode = "solo"
+
+[values]
+project = "swerepo-mono"
+adr_dir = "docs/adr"
+progress_dir = "docs/progress"
+commands = "- In `services/orchestrator`: `uv sync --directory services/orchestrator`, `uv run --directory services/orchestrator pytest`, `uv run --directory services/orchestrator ruff check .` and `uv run --directory services/orchestrator ruff format --check .`\n- In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`\n- In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`\n- In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`\n- Check the standard: `swerepo check`"
+test_inline = "`uv run --directory services/orchestrator pytest`, `uv run --directory services/cron-service pytest`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/sidecar && go test ./...)`, `uv run --directory services/orchestrator ruff check .`, `uv run --directory services/orchestrator ruff format --check .`, `uv run --directory services/cron-service ruff check .`, `uv run --directory services/cron-service ruff format --check .`, `(cd services/harness-service && cargo fmt --all --check)`, `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`"
+default_branch = "main"
+governance_command = ""
+ci_copilot_review = "true"
+code_owner = "none"
+
+[agents]
+hosts = ["claude", "cursor", "vscode", "antigravity", "gemini"]
+
+[projects]
+services_folder = "services"
+service_docs = true
+listed = ["services/orchestrator", "services/cron-service", "services/harness-service", "services/sidecar"]
+
+[projects.inputs."services/orchestrator"]
+python = ["3.12", "3.13", "3.14"]
+install = "uv sync --locked"
+lint = "ruff"
+linters = []
+
+[projects.inputs."services/cron-service"]
+python = ["3.12", "3.13", "3.14"]
+install = "uv sync --locked"
+lint = "ruff"
+linters = []
+
+[projects.inputs."services/harness-service"]
+stack = "rust"
+lint = "strict"
+locked = "true"
+
+[projects.inputs."services/sidecar"]
+stack = "go"
+lint = "strict"
+
+[tools]
+seamspec = "0.1.3"
+
+[github]
+copilot_review = true
+copilot_review_on_push = false
+
+[pr]
+enforce = true
+
+[files."docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "ff150a81955e16342f9ed88ec841888995272e3fbf97e85c1ea75a2fbf6f7bda"
+written = "ff150a81955e16342f9ed88ec841888995272e3fbf97e85c1ea75a2fbf6f7bda"
+inputs = {project = "swerepo-mono"}
+
+[files."docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."services/orchestrator/docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "6571041edd84ec142ce957e9793e832339abfffd23616d3ba1f6ceb1c9c7e4fc"
+written = "6571041edd84ec142ce957e9793e832339abfffd23616d3ba1f6ceb1c9c7e4fc"
+inputs = {project = "services/orchestrator"}
+
+[files."services/orchestrator/docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."services/cron-service/docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "89df77efae1f7996aa5f01577ac84c66029eed4534f8d022138f50dd4305ab2e"
+written = "89df77efae1f7996aa5f01577ac84c66029eed4534f8d022138f50dd4305ab2e"
+inputs = {project = "services/cron-service"}
+
+[files."services/cron-service/docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."services/harness-service/docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "2e87b256caebc182ff16ad17d29ab0f8a5a2708d8b1d42438b0b0383f4f9872e"
+written = "2e87b256caebc182ff16ad17d29ab0f8a5a2708d8b1d42438b0b0383f4f9872e"
+inputs = {project = "services/harness-service"}
+
+[files."services/harness-service/docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."services/sidecar/docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "8e29d3ae4058263d6712da9def8c4b2b727b9600e54b5c5e6437b84da48d9e63"
+written = "8e29d3ae4058263d6712da9def8c4b2b727b9600e54b5c5e6437b84da48d9e63"
+inputs = {project = "services/sidecar"}
+
+[files."services/sidecar/docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."docs/agents/prepare-pr.md"]
+template = "agents/prepare-pr@7"
+rendered = "c7c78bc5090d2a91908ac6c60f991cc9a66a648852dd8dfd6213ba9a369cb475"
+written = "c7c78bc5090d2a91908ac6c60f991cc9a66a648852dd8dfd6213ba9a369cb475"
+inputs = {changelog_where = "", pr_base = "<default branch>", pr_branch = "never on the default branch", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", spec = "SPEC.md", test_inline = "`uv run --directory services/orchestrator pytest`, `uv run --directory services/cron-service pytest`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/sidecar && go test ./...)`, `uv run --directory services/orchestrator ruff check .`, `uv run --directory services/orchestrator ruff format --check .`, `uv run --directory services/cron-service ruff check .`, `uv run --directory services/cron-service ruff format --check .`, `(cd services/harness-service && cargo fmt --all --check)`, `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`"}
+
+[files."docs/agents/address-review.md"]
+template = "agents/address-review@3"
+rendered = "07402575a2743ac8d57f532803d38c1e601143c5bf56c7c093bd76bccac9dbf3"
+written = "07402575a2743ac8d57f532803d38c1e601143c5bf56c7c093bd76bccac9dbf3"
+inputs = {}
+
+[files."docs/agents/record-adr.md"]
+template = "agents/record-adr@2"
+rendered = "ecc74951dae5ff0c49c8cf8a5efaf0cad6d7a06a16b7c904bd978f03d55f1d70"
+written = "ecc74951dae5ff0c49c8cf8a5efaf0cad6d7a06a16b7c904bd978f03d55f1d70"
+inputs = {adr_dir = "docs/adr", adr_where = " In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> \"Title\"`); one that crosses services stays here."}
+
+[files."docs/agents/update-spec.md"]
+template = "agents/update-spec@2"
+rendered = "e064f367a63c37eddf6410328e06e4dadcc54fd55763299665f7de0a455d6c60"
+written = "e064f367a63c37eddf6410328e06e4dadcc54fd55763299665f7de0a455d6c60"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", project = "swerepo-mono", spec = "SPEC.md", spec_where = " A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`."}
+
+[files.".github/workflows/swerepo-ci.yml"]
+template = "ci/workflow@6"
+rendered = "4b1bdf0c7a826ec067a2be27ec51588d9325465e05275140f02d5488e7a9c3e4"
+written = "4b1bdf0c7a826ec067a2be27ec51588d9325465e05275140f02d5488e7a9c3e4"
+inputs = {copilot_review = "true", default_branch = "main", install = "", lint = "ruff", linters = "", projects = "[{\"folder\":\"services/orchestrator\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]},{\"folder\":\"services/cron-service\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]},{\"folder\":\"services/harness-service\",\"lint\":\"strict\",\"locked\":\"true\",\"stack\":\"rust\"},{\"folder\":\"services/sidecar\",\"lint\":\"strict\",\"stack\":\"go\"}]", python = "", root = "false", seamspec = "0.1.3", swerepo = ""}
+
+[files.".github/swerepo/ruleset.json"]
+template = "github/ruleset@3"
+rendered = "8fc336a9bf569e6ed67a601b675cfac74d3fedd7d7b38fe9d06e3252b289c0a1"
+written = "8fc336a9bf569e6ed67a601b675cfac74d3fedd7d7b38fe9d06e3252b289c0a1"
+inputs = {code_owner = "", copilot_review = "true", delete_branch_on_merge = "false", extra_checks = "[]", merge_methods = "squash", merge_refs = "[]", mode = "solo", review_on_push = "false", squash_refs = "[\"~DEFAULT_BRANCH\"]"}
+
+[files.".github/swerepo/repo-settings.json"]
+template = "github/repo-settings@2"
+rendered = "e6157b3d8edfb83bd5ab53d25e0d0ea01f3dcff9e08e32432a1dcbd6dac35f5e"
+written = "e6157b3d8edfb83bd5ab53d25e0d0ea01f3dcff9e08e32432a1dcbd6dac35f5e"
+inputs = {code_owner = "", copilot_review = "true", delete_branch_on_merge = "false", extra_checks = "[]", merge_methods = "squash", merge_refs = "[]", mode = "solo", review_on_push = "false", squash_refs = "[\"~DEFAULT_BRANCH\"]"}
+
+[files.".github/copilot-instructions.md"]
+template = "github/copilot-instructions@2"
+rendered = "1ff3a3d3195969d5e4cc007f1a7999c99e75b5324dfb8c39b8bc25f0ce5bf809"
+written = "1ff3a3d3195969d5e4cc007f1a7999c99e75b5324dfb8c39b8bc25f0ce5bf809"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md"}
+
+[files.".github/dependabot.yml"]
+template = "github/dependabot@4"
+rendered = "d672399f045054bcdbc423ecc5a13fb02528777c8cd728bad3d432429fa66cba"
+written = "d672399f045054bcdbc423ecc5a13fb02528777c8cd728bad3d432429fa66cba"
+inputs = {cargo = "[\"/services/harness-service\"]", gomod = "[\"/services/sidecar\"]", pip = "[]", uv = "[\"/services/orchestrator\",\"/services/cron-service\"]"}
+
+[files.".github/pull_request_template.md"]
+template = "github/pr-template@2"
+rendered = "4dc41b0336bab3d9a791fa2392e081900f0df0dd2c8d1f346e6f790ee2c4b32e"
+written = "4dc41b0336bab3d9a791fa2392e081900f0df0dd2c8d1f346e6f790ee2c4b32e"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md", test_command = "uv run --directory services/orchestrator pytest"}
+
+[blocks."AGENTS.md"]
+template = "agents/block@6"
+rendered = "ad094b248a62a5f9790d06cdfa5a735ee3c2a7f9e4f9b826f978496289a66cb7"
+written = "ad094b248a62a5f9790d06cdfa5a735ee3c2a7f9e4f9b826f978496289a66cb7"
+inputs = {adr_dir = "docs/adr", adr_where = " In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> \"Title\"`); one that crosses services stays here.", branch_rule = "Never push to the default branch: one branch and one pull request per piece of work.", changelog_where = "", commands = "- In `services/orchestrator`: `uv sync --directory services/orchestrator`, `uv run --directory services/orchestrator pytest`, `uv run --directory services/orchestrator ruff check .` and `uv run --directory services/orchestrator ruff format --check .`\n- In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`\n- In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`\n- In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`\n- Check the standard: `swerepo check`", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", project = "swerepo-mono", read_where = " Working in a listed service, also read its own progress, its spec and its ADR index (`swerepo progress --scope <service>` shows its progress and where it is).", spec = "SPEC.md", spec_where = " A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`."}
+
+[blocks."CLAUDE.md"]
+template = "agents/claude@1"
+rendered = "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+written = "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+inputs = {}
+
+[blocks."GEMINI.md"]
+template = "agents/gemini@1"
+rendered = "43dca72e73e2b799d5a93075eef031b4279518e5d6336627e6d3fd95d35eabf1"
+written = "43dca72e73e2b799d5a93075eef031b4279518e5d6336627e6d3fd95d35eabf1"
+inputs = {}
+
+[blocks."services/orchestrator/pyproject.toml"]
+template = "ci/pyproject@1"
+rendered = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+written = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+inputs = {pytest = "true", ruff = "true", ruff_line_length = ""}
+
+[blocks."services/cron-service/pyproject.toml"]
+template = "ci/pyproject@1"
+rendered = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+written = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+inputs = {pytest = "true", ruff = "true", ruff_line_length = ""}
+
+[blocks.".gitignore"]
+template = "security/gitignore@3"
+rendered = "f2fd9a62533ecc1f7d3bc7c1027880e4f071d6845d97789748c0da88cea27294"
+written = "f2fd9a62533ecc1f7d3bc7c1027880e4f071d6845d97789748c0da88cea27294"
+inputs = {}
+
+[seamspec]
+hosts = ["cursor", "vscode", "antigravity"]
+initialised = "0.1.3"
