@@ -490,12 +490,71 @@ jobs:
           cache: false
       - run: go test ./...
 
+  # The project in services/mcp-gateway (spec §11).
+  lint-services-mcp-gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: services/mcp-gateway
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          version: "0.9.28"
+          python-version: "3.14"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+
+  test-services-mcp-gateway:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/mcp-gateway
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          version: "0.9.28"
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run pytest
+
+  # macOS minutes cost about ten times more on private repositories: pushes only (spec §6.2).
+  test-macos-services-mcp-gateway:
+    if: github.event_name == 'push'
+    runs-on: macos-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/mcp-gateway
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          version: "0.9.28"
+          python-version: "3.14"
+      - run: uv sync --locked
+      - run: uv run pytest
+
   # The one check a ruleset requires. Every job must succeed, except one skipped by design, which must be
   # skipped: the macOS jobs (listed by name in the step, never by prefix) off pushes, governance and copilot-review
   # off pull requests, dependency-review off pull requests to public repositories. A failed, cancelled or unexpectedly skipped job fails it.
   ci-ok:
     if: always()
-    needs: [workflow-audit, seamspec, dependency-review, copilot-review, lint-services-orchestrator, test-services-orchestrator, test-macos-services-orchestrator, lint-services-cron-service, test-services-cron-service, test-macos-services-cron-service, lint-services-harness-service, test-services-harness-service, test-macos-services-harness-service, lint-services-sidecar, test-services-sidecar, test-macos-services-sidecar]
+    needs: [workflow-audit, seamspec, dependency-review, copilot-review, lint-services-orchestrator, test-services-orchestrator, test-macos-services-orchestrator, lint-services-cron-service, test-services-cron-service, test-macos-services-cron-service, lint-services-harness-service, test-services-harness-service, test-macos-services-harness-service, lint-services-sidecar, test-services-sidecar, test-macos-services-sidecar, lint-services-mcp-gateway, test-services-mcp-gateway, test-macos-services-mcp-gateway]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -507,7 +566,7 @@ jobs:
         run: |
           set -eu
           wrong=$(printf '%s' "$NEEDS" | jq -r --arg event "$EVENT" --arg private "$PRIVATE" \
-            --argjson macos '["test-macos-services-orchestrator","test-macos-services-cron-service","test-macos-services-harness-service","test-macos-services-sidecar"]' '
+            --argjson macos '["test-macos-services-orchestrator","test-macos-services-cron-service","test-macos-services-harness-service","test-macos-services-sidecar","test-macos-services-mcp-gateway"]' '
             to_entries[]
             | .key as $job
             | (if any($macos[]; . == $job) then

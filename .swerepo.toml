@@ -8,8 +8,8 @@ mode = "solo"
 project = "swerepo-mono"
 adr_dir = "docs/adr"
 progress_dir = "docs/progress"
-commands = "- In `services/orchestrator`: `uv sync --directory services/orchestrator`, `uv run --directory services/orchestrator pytest`, `uv run --directory services/orchestrator ruff check .` and `uv run --directory services/orchestrator ruff format --check .`\n- In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`\n- In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`\n- In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`\n- Check the standard: `swerepo check`"
-test_inline = "`uv run --directory services/orchestrator pytest`, `uv run --directory services/cron-service pytest`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/sidecar && go test ./...)`, `uv run --directory services/orchestrator ruff check .`, `uv run --directory services/orchestrator ruff format --check .`, `uv run --directory services/cron-service ruff check .`, `uv run --directory services/cron-service ruff format --check .`, `(cd services/harness-service && cargo fmt --all --check)`, `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`"
+commands = "- In `services/orchestrator`: `uv sync --directory services/orchestrator`, `uv run --directory services/orchestrator pytest`, `uv run --directory services/orchestrator ruff check .` and `uv run --directory services/orchestrator ruff format --check .`\n- In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`\n- In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`\n- In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`\n- In `services/mcp-gateway`: `uv sync --directory services/mcp-gateway`, `uv run --directory services/mcp-gateway pytest`, `uv run --directory services/mcp-gateway ruff check .` and `uv run --directory services/mcp-gateway ruff format --check .`\n- Check the standard: `swerepo check`"
+test_inline = "`uv run --directory services/orchestrator pytest`, `uv run --directory services/cron-service pytest`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/sidecar && go test ./...)`, `uv run --directory services/mcp-gateway pytest`, `uv run --directory services/orchestrator ruff check .`, `uv run --directory services/orchestrator ruff format --check .`, `uv run --directory services/cron-service ruff check .`, `uv run --directory services/cron-service ruff format --check .`, `(cd services/harness-service && cargo fmt --all --check)`, `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`, `(cd services/sidecar && gofmt -l .)`, `(cd services/sidecar && golangci-lint run)`, `uv run --directory services/mcp-gateway ruff check .` and `uv run --directory services/mcp-gateway ruff format --check .`"
 default_branch = "main"
 governance_command = ""
 ci_copilot_review = "true"
@@ -21,7 +21,7 @@ hosts = ["claude", "cursor", "vscode", "antigravity", "gemini"]
 [projects]
 services_folder = "services"
 service_docs = true
-listed = ["services/orchestrator", "services/cron-service", "services/harness-service", "services/sidecar"]
+listed = ["services/orchestrator", "services/cron-service", "services/harness-service", "services/sidecar", "services/mcp-gateway"]
 
 [projects.inputs."services/orchestrator"]
 python = ["3.12", "3.13", "3.14"]
@@ -44,6 +44,11 @@ locked = "true"
 stack = "go"
 lint = "strict"
 
+[projects.inputs."services/mcp-gateway"]
+python = ["3.12", "3.13", "3.14"]
+install = "uv sync --locked"
+lint = "ruff"
+linters = []
 [tools]
 seamspec = "0.1.3"
 
@@ -116,9 +121,9 @@ inputs = {}
 
 [files."docs/agents/prepare-pr.md"]
 template = "agents/prepare-pr@7"
-rendered = "c7c78bc5090d2a91908ac6c60f991cc9a66a648852dd8dfd6213ba9a369cb475"
-written = "c7c78bc5090d2a91908ac6c60f991cc9a66a648852dd8dfd6213ba9a369cb475"
-inputs = {changelog_where = "", pr_base = "<default branch>", pr_branch = "never on the default branch", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", spec = "SPEC.md", test_inline = "`uv run --directory services/orchestrator pytest`, `uv run --directory services/cron-service pytest`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/sidecar && go test ./...)`, `uv run --directory services/orchestrator ruff check .`, `uv run --directory services/orchestrator ruff format --check .`, `uv run --directory services/cron-service ruff check .`, `uv run --directory services/cron-service ruff format --check .`, `(cd services/harness-service && cargo fmt --all --check)`, `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`"}
+rendered = "ed237d9d20c55c6dd5d295cddebe532021136a68d4ac02accb426c050a103602"
+written = "ed237d9d20c55c6dd5d295cddebe532021136a68d4ac02accb426c050a103602"
+inputs = {changelog_where = "", pr_base = "<default branch>", pr_branch = "never on the default branch", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", spec = "SPEC.md", test_inline = "`uv run --directory services/orchestrator pytest`, `uv run --directory services/cron-service pytest`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/sidecar && go test ./...)`, `uv run --directory services/mcp-gateway pytest`, `uv run --directory services/orchestrator ruff check .`, `uv run --directory services/orchestrator ruff format --check .`, `uv run --directory services/cron-service ruff check .`, `uv run --directory services/cron-service ruff format --check .`, `(cd services/harness-service && cargo fmt --all --check)`, `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`, `(cd services/sidecar && gofmt -l .)`, `(cd services/sidecar && golangci-lint run)`, `uv run --directory services/mcp-gateway ruff check .` and `uv run --directory services/mcp-gateway ruff format --check .`"}
 
 [files."docs/agents/address-review.md"]
 template = "agents/address-review@3"
@@ -140,9 +145,9 @@ inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", project = "swere
 
 [files.".github/workflows/swerepo-ci.yml"]
 template = "ci/workflow@6"
-rendered = "4b1bdf0c7a826ec067a2be27ec51588d9325465e05275140f02d5488e7a9c3e4"
-written = "4b1bdf0c7a826ec067a2be27ec51588d9325465e05275140f02d5488e7a9c3e4"
-inputs = {copilot_review = "true", default_branch = "main", install = "", lint = "ruff", linters = "", projects = "[{\"folder\":\"services/orchestrator\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]},{\"folder\":\"services/cron-service\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]},{\"folder\":\"services/harness-service\",\"lint\":\"strict\",\"locked\":\"true\",\"stack\":\"rust\"},{\"folder\":\"services/sidecar\",\"lint\":\"strict\",\"stack\":\"go\"}]", python = "", root = "false", seamspec = "0.1.3", swerepo = ""}
+rendered = "fc4ec0b22c4015df109851d463ee3a3b76a325271584ca4ee627f2079e356115"
+written = "fc4ec0b22c4015df109851d463ee3a3b76a325271584ca4ee627f2079e356115"
+inputs = {copilot_review = "true", default_branch = "main", install = "", lint = "ruff", linters = "", projects = "[{\"folder\":\"services/orchestrator\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]},{\"folder\":\"services/cron-service\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]},{\"folder\":\"services/harness-service\",\"lint\":\"strict\",\"locked\":\"true\",\"stack\":\"rust\"},{\"folder\":\"services/sidecar\",\"lint\":\"strict\",\"stack\":\"go\"},{\"folder\":\"services/mcp-gateway\",\"install\":\"uv sync --locked\",\"lint\":\"ruff\",\"linters\":[],\"python\":[\"3.12\",\"3.13\",\"3.14\"]}]", python = "", root = "false", seamspec = "0.1.3", swerepo = ""}
 
 [files.".github/swerepo/ruleset.json"]
 template = "github/ruleset@3"
@@ -164,9 +169,9 @@ inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md"
 
 [files.".github/dependabot.yml"]
 template = "github/dependabot@4"
-rendered = "d672399f045054bcdbc423ecc5a13fb02528777c8cd728bad3d432429fa66cba"
-written = "d672399f045054bcdbc423ecc5a13fb02528777c8cd728bad3d432429fa66cba"
-inputs = {cargo = "[\"/services/harness-service\"]", gomod = "[\"/services/sidecar\"]", pip = "[]", uv = "[\"/services/orchestrator\",\"/services/cron-service\"]"}
+rendered = "cc4c8aedf7dcf689281abc6c433aa954bff1a9721f603cc32accb5b154d6cca4"
+written = "cc4c8aedf7dcf689281abc6c433aa954bff1a9721f603cc32accb5b154d6cca4"
+inputs = {cargo = "[\"/services/harness-service\"]", gomod = "[\"/services/sidecar\"]", pip = "[]", uv = "[\"/services/orchestrator\",\"/services/cron-service\",\"/services/mcp-gateway\"]"}
 
 [files.".github/pull_request_template.md"]
 template = "github/pr-template@2"
@@ -174,11 +179,22 @@ rendered = "4dc41b0336bab3d9a791fa2392e081900f0df0dd2c8d1f346e6f790ee2c4b32e"
 written = "4dc41b0336bab3d9a791fa2392e081900f0df0dd2c8d1f346e6f790ee2c4b32e"
 inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md", test_command = "uv run --directory services/orchestrator pytest"}
 
+[files."services/mcp-gateway/docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "da80d6bb20d184a05e9a69346beff7678f8abaef1dd9870b59341ed8c9780de7"
+written = "da80d6bb20d184a05e9a69346beff7678f8abaef1dd9870b59341ed8c9780de7"
+inputs = {project = "services/mcp-gateway"}
+
+[files."services/mcp-gateway/docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
 [blocks."AGENTS.md"]
 template = "agents/block@6"
-rendered = "ad094b248a62a5f9790d06cdfa5a735ee3c2a7f9e4f9b826f978496289a66cb7"
-written = "ad094b248a62a5f9790d06cdfa5a735ee3c2a7f9e4f9b826f978496289a66cb7"
-inputs = {adr_dir = "docs/adr", adr_where = " In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> \"Title\"`); one that crosses services stays here.", branch_rule = "Never push to the default branch: one branch and one pull request per piece of work.", changelog_where = "", commands = "- In `services/orchestrator`: `uv sync --directory services/orchestrator`, `uv run --directory services/orchestrator pytest`, `uv run --directory services/orchestrator ruff check .` and `uv run --directory services/orchestrator ruff format --check .`\n- In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`\n- In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`\n- In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`\n- Check the standard: `swerepo check`", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", project = "swerepo-mono", read_where = " Working in a listed service, also read its own progress, its spec and its ADR index (`swerepo progress --scope <service>` shows its progress and where it is).", spec = "SPEC.md", spec_where = " A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`."}
+rendered = "708da5fde8a3b2908d3034e8df6044a61f935cbea8964d60dc29013640ef7db7"
+written = "708da5fde8a3b2908d3034e8df6044a61f935cbea8964d60dc29013640ef7db7"
+inputs = {adr_dir = "docs/adr", adr_where = " In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> \"Title\"`); one that crosses services stays here.", branch_rule = "Never push to the default branch: one branch and one pull request per piece of work.", changelog_where = "", commands = "- In `services/orchestrator`: `uv sync --directory services/orchestrator`, `uv run --directory services/orchestrator pytest`, `uv run --directory services/orchestrator ruff check .` and `uv run --directory services/orchestrator ruff format --check .`\n- In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`\n- In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`\n- In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`\n- In `services/mcp-gateway`: `uv sync --directory services/mcp-gateway`, `uv run --directory services/mcp-gateway pytest`, `uv run --directory services/mcp-gateway ruff check .` and `uv run --directory services/mcp-gateway ruff format --check .`\n- Check the standard: `swerepo check`", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", project = "swerepo-mono", read_where = " Working in a listed service, also read its own progress, its spec and its ADR index (`swerepo progress --scope <service>` shows its progress and where it is).", spec = "SPEC.md", spec_where = " A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`."}
 
 [blocks."CLAUDE.md"]
 template = "agents/claude@1"
@@ -210,6 +226,11 @@ rendered = "f2fd9a62533ecc1f7d3bc7c1027880e4f071d6845d97789748c0da88cea27294"
 written = "f2fd9a62533ecc1f7d3bc7c1027880e4f071d6845d97789748c0da88cea27294"
 inputs = {}
 
+[blocks."services/mcp-gateway/pyproject.toml"]
+template = "ci/pyproject@1"
+rendered = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+written = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+inputs = {pytest = "true", ruff = "true", ruff_line_length = ""}
 [seamspec]
 hosts = ["cursor", "vscode", "antigravity"]
 initialised = "0.1.3"
