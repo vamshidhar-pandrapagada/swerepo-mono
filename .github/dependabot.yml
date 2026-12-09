@@ -15,6 +15,7 @@ updates:
     directories:
       - "/services/orchestrator"
       - "/services/cron-service"
+      - "/services/mcp-gateway"
     schedule:
       interval: weekly
     cooldown:

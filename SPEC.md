@@ -12,6 +12,7 @@ What swerepo-mono does as a whole. Each service keeps its own spec for what stay
 - [`services/cron-service`](services/cron-service/SPEC.md): (what it does, in one line)
 - [`services/harness-service`](services/harness-service/SPEC.md): (what it does, in one line)
 - [`services/sidecar`](services/sidecar/SPEC.md): (what it does, in one line)
+- [`services/mcp-gateway`](services/mcp-gateway/SPEC.md): the gateway for MCP (Model Context Protocol) traffic
 
 ## Contracts between services
 
