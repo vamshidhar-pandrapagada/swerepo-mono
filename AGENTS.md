@@ -26,6 +26,10 @@ These rules apply to every agent and every person working on swerepo-mono (the S
 - In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`
 - In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`
 - In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`
+- Chart `services/orchestrator/chart`: `helm lint --strict services/orchestrator/chart` and `helm template check services/orchestrator/chart | kube-linter lint --fail-if-no-objects-found --config .github/swerepo/kube-linter.yaml -`
+- Chart `services/cron-service/chart`: `helm lint --strict services/cron-service/chart` and `helm template check services/cron-service/chart | kube-linter lint --fail-if-no-objects-found --config .github/swerepo/kube-linter.yaml --exclude no-liveness-probe,no-readiness-probe -`
+- Chart `services/harness-service/chart`: `helm lint --strict services/harness-service/chart` and `helm template check services/harness-service/chart | kube-linter lint --fail-if-no-objects-found --config .github/swerepo/kube-linter.yaml -`
+- Chart `services/sidecar/chart`: `helm lint --strict services/sidecar/chart` and `helm template check services/sidecar/chart | kube-linter lint --fail-if-no-objects-found --config .github/swerepo/kube-linter.yaml -`
 - Check the standard: `swerepo check`
 
 ## Runbooks

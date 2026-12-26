@@ -17,6 +17,7 @@ Every comment you leave must be answered before this pull request can merge, so 
 - one service reaching into another's code, tables or internal endpoints instead of using its contract;
 - an error caught and dropped, or hidden by a retry;
 - personal data, a secret or a whole request body written to a log or a trace;
+- a chart value that turns on stored state (a volume, a database, a queue) without an ADR in `docs/adr/`;
 - security problems: secrets, injection, unsafe defaults, personal data in tracked files;
 - bugs: wrong results, crashes, missed edge cases.
 
