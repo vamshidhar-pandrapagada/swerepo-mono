@@ -1,0 +1,8 @@
+apiVersion: v2
+name: harness-service
+description: A hand-made chart for the trial of SWERepo's charts job.
+version: 0.1.0
+dependencies:
+  - name: metrics-server
+    version: 3.14.0
+    repository: https://kubernetes-sigs.github.io/metrics-server/

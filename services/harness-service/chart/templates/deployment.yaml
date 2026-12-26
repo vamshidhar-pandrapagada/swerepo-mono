@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harness-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: harness-service
+  template:
+    metadata:
+      labels:
+        app: harness-service
+    spec:
+      containers:
+        - name: harness-service
+          image: {{ .Values.image }}
