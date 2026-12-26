@@ -20,6 +20,7 @@ resources:
     memory: 128Mi
   limits:
     cpu: 500m # reaching it slows the service down
+    memory: 256Mi # reaching it restarts the service
 
 # /tmp is the only folder the service can write to. Files there are lost when it restarts.
 tmp:
