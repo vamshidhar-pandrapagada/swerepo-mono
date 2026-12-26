@@ -493,7 +493,7 @@ jobs:
   # Every Helm chart, with its own values and then with each environment's: linted, rendered, compared with Kubernetes'
   # own schemas, then checked for limits, probes and a user that isn't root (ADR-20261223-8c26). It deploys nothing.
   charts:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -505,12 +505,12 @@ jobs:
           set -eu
           case "$(uname -m)" in
             x86_64)
-              helm="linux-amd64 ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd"
+              helm="linux-amd64 7cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
               kubeconform="linux-amd64 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883"
               linter="linux 1a6d8419b11971372971fdbc22682b684ebfb7cf1c39591662d1b6ca736c41df"
               ;;
             aarch64)
-              helm="linux-arm64 1206981b10ab2ec836a94c9b9041712baf465d58bf89841d57366d4e04c80e7d"
+              helm="linux-arm64 4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637"
               kubeconform="linux-arm64 1f53fc8e81258197a35e8603054162a5af1de8c5af13746c71ab680d9534ed87"
               linter="linux_arm64 802e1b09eabd08f6f0a060a6b8ab2bf7bc7e6bf4f673bb2692303704c84b3e22"
               ;;
@@ -526,7 +526,7 @@ jobs:
             curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 -o "$1" "$2"
             echo "$3  $1" | sha256sum -c -
           }
-          fetch helm.tar.gz "https://get.helm.sh/helm-v3.22.2-${helm% *}.tar.gz" "${helm#* }"
+          fetch helm.tar.gz "https://get.helm.sh/helm-v4.3.3-${helm% *}.tar.gz" "${helm#* }"
           fetch kubeconform.tar.gz "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-${kubeconform% *}.tar.gz" "${kubeconform#* }"
           fetch kube-linter.tar.gz "https://github.com/stackrox/kube-linter/releases/download/v0.8.3/kube-linter-${linter% *}.tar.gz" "${linter#* }"
           tar -xzf helm.tar.gz --strip-components=1 "${helm% *}/helm"
