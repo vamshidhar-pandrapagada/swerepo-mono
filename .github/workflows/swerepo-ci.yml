@@ -505,7 +505,7 @@ jobs:
           set -eu
           case "$(uname -m)" in
             x86_64)
-              helm="linux-amd64 7cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+              helm="linux-amd64 6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
               kubeconform="linux-amd64 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883"
               linter="linux 1a6d8419b11971372971fdbc22682b684ebfb7cf1c39591662d1b6ca736c41df"
               ;;
