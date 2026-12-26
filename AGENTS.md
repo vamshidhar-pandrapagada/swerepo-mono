@@ -9,13 +9,16 @@ These rules apply to every agent and every person working on swerepo-mono (the S
 2. Never push to the default branch: one branch and one pull request per piece of work.
 3. Add one progress entry in `docs/progress/` in the same pull request as the work: `swerepo progress new "Title"` writes `YYYYMMDD-<slug>.md` with the branch filled in. Only trivial changes skip it, with the commit trailer `Progress: none`. A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.
 4. Any change to the design, the process (CI workflows included) or the runtime dependencies gets an ADR in `docs/adr/` (`swerepo adr new "Title"`). In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> "Title"`); one that crosses services stays here.
-5. Run the full test suite before saying tests pass, even for docs-only changes.
+5. Every change to behaviour, bug fixes included, comes with a test that covers it. Run the full test suite before saying tests pass, even for docs-only changes.
 6. Before committing: no personal emails, home-folder paths, keys or passwords in the change.
 7. Answer every review thread before asking for a merge: fix it and reply with the commit, or reply why not. `swerepo threads <pr>` lists the open ones.
 8. Never publish a package, approve a deployment or merge without the person's explicit go-ahead.
 9. When a test fails, fix the code; never weaken the test. With SeamSpec, never edit a locked rule's test: request a supersede.
 10. A change to behaviour, CLI flags, APIs or configuration updates `SPEC.md` in the same pull request (`update-spec.md`). A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`.
 11. After adding, moving or removing a project (a `pyproject.toml`, `Cargo.toml`, `go.mod` or `package.json`) or a folder of services, run `swerepo check` and follow its Next. When it says to run `swerepo init` or `swerepo update`, tell the person.
+12. Before adding a helper, a type or a dependency, search this repository for one that does the job, and use or extend it. Choose the simplest design that meets the spec: no option, layer or interface for a need nobody has yet.
+13. Keep the domain's rules (what the spec describes) apart from transport and storage: HTTP handlers, queue consumers, database queries and file writes call the domain code, never the reverse.
+14. A service uses another only through its contract in `SPEC.md`: never its code, its tables or its internal endpoints. What several services need goes in a shared package.
 
 ## Commands
 

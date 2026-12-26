@@ -1,6 +1,6 @@
 # Written by SWERepo (SWEREPO-SPEC §9). Commit this file. Settings may be edited; fingerprints may not.
 standard = 1
-swerepo = "0.5.0.dev0"
+swerepo = "0.6.0.dev0"
 components = ["docs", "agents", "ci", "security", "github", "seamspec"]
 mode = "solo"
 
@@ -157,10 +157,10 @@ written = "e6157b3d8edfb83bd5ab53d25e0d0ea01f3dcff9e08e32432a1dcbd6dac35f5e"
 inputs = {code_owner = "", copilot_review = "true", delete_branch_on_merge = "false", extra_checks = "[]", merge_methods = "squash", merge_refs = "[]", mode = "solo", review_on_push = "false", squash_refs = "[\"~DEFAULT_BRANCH\"]"}
 
 [files.".github/copilot-instructions.md"]
-template = "github/copilot-instructions@2"
-rendered = "1ff3a3d3195969d5e4cc007f1a7999c99e75b5324dfb8c39b8bc25f0ce5bf809"
-written = "1ff3a3d3195969d5e4cc007f1a7999c99e75b5324dfb8c39b8bc25f0ce5bf809"
-inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md"}
+template = "github/copilot-instructions@3"
+rendered = "544089b7225b2c3d176d38c1ae69cef11d42bc6c67bad6378f9c58485a618326"
+written = "544089b7225b2c3d176d38c1ae69cef11d42bc6c67bad6378f9c58485a618326"
+inputs = {adr_dir = "docs/adr", deploy_review = "", progress_dir = "docs/progress", services_review = "\n- one service reaching into another's code, tables or internal endpoints instead of using its contract;", spec = "SPEC.md"}
 
 [files.".github/dependabot.yml"]
 template = "github/dependabot@4"
@@ -175,10 +175,10 @@ written = "4dc41b0336bab3d9a791fa2392e081900f0df0dd2c8d1f346e6f790ee2c4b32e"
 inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md", test_command = "uv run --directory services/orchestrator pytest"}
 
 [blocks."AGENTS.md"]
-template = "agents/block@6"
-rendered = "ad094b248a62a5f9790d06cdfa5a735ee3c2a7f9e4f9b826f978496289a66cb7"
-written = "ad094b248a62a5f9790d06cdfa5a735ee3c2a7f9e4f9b826f978496289a66cb7"
-inputs = {adr_dir = "docs/adr", adr_where = " In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> \"Title\"`); one that crosses services stays here.", branch_rule = "Never push to the default branch: one branch and one pull request per piece of work.", changelog_where = "", commands = "- In `services/orchestrator`: `uv sync --directory services/orchestrator`, `uv run --directory services/orchestrator pytest`, `uv run --directory services/orchestrator ruff check .` and `uv run --directory services/orchestrator ruff format --check .`\n- In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`\n- In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`\n- In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`\n- Check the standard: `swerepo check`", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", project = "swerepo-mono", read_where = " Working in a listed service, also read its own progress, its spec and its ADR index (`swerepo progress --scope <service>` shows its progress and where it is).", spec = "SPEC.md", spec_where = " A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`."}
+template = "agents/block@8"
+rendered = "583e5c513c5dc59f14d05e7d64f37d1df62f30f2a40d6e8006fda9815c0b0681"
+written = "583e5c513c5dc59f14d05e7d64f37d1df62f30f2a40d6e8006fda9815c0b0681"
+inputs = {adr_dir = "docs/adr", adr_where = " In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> \"Title\"`); one that crosses services stays here.", branch_rule = "Never push to the default branch: one branch and one pull request per piece of work.", changelog_where = "", commands = "- In `services/orchestrator`: `uv sync --directory services/orchestrator`, `uv run --directory services/orchestrator pytest`, `uv run --directory services/orchestrator ruff check .` and `uv run --directory services/orchestrator ruff format --check .`\n- In `services/cron-service`: `uv sync --directory services/cron-service`, `uv run --directory services/cron-service pytest`, `uv run --directory services/cron-service ruff check .` and `uv run --directory services/cron-service ruff format --check .`\n- In `services/harness-service`: `(cd services/harness-service && cargo build --workspace --locked)`, `(cd services/harness-service && cargo test --workspace --locked)`, `(cd services/harness-service && cargo fmt --all --check)` and `(cd services/harness-service && cargo clippy --workspace --all-targets --locked -- -D warnings)`\n- In `services/sidecar`: `(cd services/sidecar && go mod download)`, `(cd services/sidecar && go test ./...)`, `(cd services/sidecar && gofmt -l .)` and `(cd services/sidecar && golangci-lint run)`\n- Check the standard: `swerepo check`", progress_dir = "docs/progress", progress_where = " A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.", project = "swerepo-mono", read_where = " Working in a listed service, also read its own progress, its spec and its ADR index (`swerepo progress --scope <service>` shows its progress and where it is).", runbooks = "`prepare-pr.md`, `address-review.md`, `record-adr.md`, `update-spec.md`", services_rule = "\n14. A service uses another only through its contract in `SPEC.md`: never its code, its tables or its internal endpoints. What several services need goes in a shared package.", spec = "SPEC.md", spec_where = " A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`."}
 
 [blocks."CLAUDE.md"]
 template = "agents/claude@1"
